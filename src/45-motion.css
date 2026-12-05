@@ -1,0 +1,68 @@
+/* ── Motion ─────────────────────────────────────────────────────────────────
+   Only transform and opacity are animated (the two things the GPU does for
+   free), and only when Discord's own "reduced motion" setting is off
+   (Discord marks that with .full-motion on the page). */
+
+/* Servers fade and shrink as they scroll past the top or bottom of the
+   list, so nothing is ever cut in half at the edge. Driven by the scroll
+   position itself; no script, nothing runs while the list is still. The
+   pinned buttons (home, explore, add) are left alone. */
+@keyframes ap-edge {
+  entry 0% { opacity: 0; scale: 0.6; }
+  entry 100% { opacity: 1; scale: 1; }
+  exit 0% { opacity: 1; scale: 1; }
+  exit 100% { opacity: 0; scale: 0.6; }
+}
+.full-motion :is(.listItem_rwEpIL, .folderGroup_RTMSuZ):not(
+    .folderGroup_RTMSuZ .listItem_rwEpIL,
+    .tutorialContainer_1IyMuq .listItem_rwEpIL,
+    :has([data-list-item-id="guildsnav___guild-discover-button"], [data-list-item-id="guildsnav___create-join-button"])
+  ) {
+  animation: ap-edge linear both;
+  animation-timeline: view();
+}
+
+/* Server icons lift on hover and press in when clicked, with a little spring. */
+.full-motion .blobContainer_IaPwK5 {
+  transition: scale 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), translate 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.full-motion .blobContainer_IaPwK5:hover {
+  scale: 1.07;
+  translate: 0 -1px;
+}
+.full-motion .blobContainer_IaPwK5:active {
+  scale: 0.94;
+  transition-duration: 0.08s;
+}
+
+/* Mic, headphones, settings and friends: a soft glass chip fades in on hover. */
+.full-motion .button_Y-8oZW {
+  transition: background-color 0.2s ease, color 0.2s ease, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.full-motion .button_Y-8oZW:active {
+  scale: 0.92;
+}
+
+/* Channels slide a touch to the right on hover. */
+.full-motion .wrapper_TNyK-N .link_TNyK-N {
+  transition: translate 0.18s ease;
+}
+.full-motion .wrapper_TNyK-N:hover .link_TNyK-N {
+  translate: 2px 0;
+}
+
+/* Panels rise in once when they appear (app start, switching servers). */
+@keyframes ap-rise {
+  from { opacity: 0; translate: 0 6px; }
+}
+.full-motion :is(.sidebar_pog62O, .chatContent_z_gUBg, .container_86es0b) {
+  animation: ap-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Menus and popouts pop in. */
+@keyframes ap-pop {
+  from { opacity: 0; scale: 0.97; }
+}
+.full-motion :is([role="menu"], .popout_p-On7-) {
+  animation: ap-pop 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
