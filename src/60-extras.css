@@ -1,0 +1,40 @@
+/* ── Font ───────────────────────────────────────────────────────────────── */
+:root:not(#apparent) {
+  --font-primary: var(--apparent-font);
+  --font-display: var(--apparent-font);
+}
+
+/* ── Declutter ──────────────────────────────────────────────────────────────
+   Each switch in the settings is read with a style query, so turning one
+   on or off takes effect as soon as you save. Discord labels these buttons
+   in your language; English labels are matched here. Each button's wrapper
+   is hidden too, so no empty gap is left behind. */
+@container style(--apparent-hide-gift-button: on) {
+  [aria-label="Send a gift"],
+  [class*="buttons_"] > div:has([aria-label="Send a gift"]) {
+    display: none;
+  }
+}
+@container style(--apparent-hide-sticker-button: on) {
+  [aria-label="Open sticker picker"],
+  [class*="buttons_"] > div:has([aria-label="Open sticker picker"]) {
+    display: none;
+  }
+}
+@container style(--apparent-hide-gif-button: on) {
+  [aria-label="Open GIF picker"],
+  [class*="buttons_"] > div:has([aria-label="Open GIF picker"]) {
+    display: none;
+  }
+}
+@container style(--apparent-hide-apps-button: on) {
+  [aria-label="Apps"],
+  [class*="buttons_"] > div:has([aria-label="Apps"]) {
+    display: none;
+  }
+}
+@container style(--apparent-hide-help-button: on) {
+  a[href="https://support.discord.com"] {
+    display: none;
+  }
+}
