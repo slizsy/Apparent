@@ -13,7 +13,7 @@ Pick a colour in *User Settings → Appearance*, and the glass, the glow and eve
 
 <img src="screenshots/crearts-violet.png" alt="Apparent x CreArts in violet" width="100%">
 
-<sub>Screenshots are taken in a real Discord client, with all text and pictures blurred for privacy.</sub>
+<sub>Screenshots taken in a real Discord client.</sub>
 
 </div>
 
