@@ -1,0 +1,113 @@
+/* ── CreArts bridge ─────────────────────────────────────────────────────────
+   CreArts paints everything from its own palette (--background-primary and
+   friends), built from fixed HSL numbers. That palette ignores Appearance,
+   which is why changing the colour theme used to clash. Here each CreArts
+   colour is pointed at Apparent's glass and accent instead, so CreArts'
+   layout stays, and the colours follow Appearance. */
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(#apparent) {
+  /* CreArts' four background steps, from the app backdrop to the chat. */
+  --background-tertiary: transparent;
+  --background-secondary: var(--ap-glass-panel);
+  --background-secondary-alt: var(--ap-glass-card);
+  --background-primary: var(--ap-glass-chat);
+  --background-floating: var(--ap-glass-float);
+  --channeltextarea-background: var(--ap-glass-card);
+  --input-background: var(--ap-glass-card);
+
+  /* CreArts' accent steps. */
+  --accent-primary: var(--ap-accent);
+  --accent-secondary: color-mix(in oklab, var(--ap-accent), #000 15%);
+  --accent-tertiary: color-mix(in oklab, var(--ap-accent), #000 30%);
+  --brand-experiment: var(--ap-accent);
+  --background-brand: var(--ap-accent);
+  --focus-primary: var(--ap-accent);
+  --control-brand-foreground: color-mix(in oklab, var(--ap-accent), var(--ap-lift) 30%);
+  --control-brand-foreground-new: color-mix(in oklab, var(--ap-accent), var(--ap-lift) 30%);
+  --text-brand: color-mix(in oklab, var(--ap-accent), var(--ap-lift) 25%);
+  --text-link: color-mix(in oklab, var(--ap-accent), var(--ap-lift) 25%);
+  --background-mentioned: var(--ap-accent-faint);
+  --background-mentioned-hover: var(--ap-accent-soft);
+  --message-mentioned-background-default: var(--ap-accent-faint);
+  --message-mentioned-background-hover: var(--ap-accent-soft);
+}
+
+/* Inside Settings, modals and popouts every CreArts step is solid glass,
+   so nothing behind them shows through. */
+:is(.layerContainer_VVADeK, [role="dialog"]):not(#apparent) {
+  --background-tertiary: var(--ap-glass-float);
+  --background-secondary: var(--ap-glass-float);
+  --background-secondary-alt: var(--ap-glass-float-top);
+  --background-primary: var(--ap-glass-float);
+  --channeltextarea-background: var(--ap-glass-float-top);
+  --input-background: var(--ap-glass-float-top);
+}
+
+/* CreArts fades and blurs its wallpaper layer; Apparent's backdrop replaces it. */
+.bg_Fd0FEH {
+  opacity: 1;
+  margin-top: 0;
+}
+
+/* ── Server column ──────────────────────────────────────────────────────────
+   CreArts builds the column from three separate cards (home, servers,
+   buttons) with gaps between them. On glass that read as mismatched dark
+   blocks. Here the column is frameless: the icons sit straight on the same
+   backdrop as the rest of the app, and only the icons themselves get a glass
+   chip. */
+.guilds_pog62O .tutorialContainer_1IyMuq,
+.wrapper_5dqHTG,
+.guilds_pog62O .tree_5dqHTG,
+.panels_pog62O > .container_g6VwXp .buttons_g6VwXp {
+  background: transparent;
+}
+
+/* One even chip colour for every round icon (home, explore, add, folders). */
+.guilds_pog62O .wrapper_JJ-hgR:not(:hover, .selected_JJ-hgR) .childWrapper_JJ-hgR,
+.guilds_pog62O .circleIconButton_g8YUxD:not(:hover, .selected_g8YUxD),
+.isExpanded_RTMSuZ .folderIconWrapper_RTMSuZ,
+.folderGroupBackground_RTMSuZ {
+  background: var(--ap-glass-card);
+}
+
+/* Mic, headphones, settings: no dark squares, just a chip on hover. */
+.panels_pog62O > .container_g6VwXp .buttons_g6VwXp .button_Y-8oZW {
+  background: transparent;
+}
+.panels_pog62O > .container_g6VwXp .buttons_g6VwXp .button_Y-8oZW:hover {
+  background: var(--ap-glass-card);
+  color: var(--interactive-text-hover);
+}
+
+/* CreArts reserves room for three buttons at the bottom of the column, but
+   Discord now shows four (or more), so the extra one spilled over the server
+   list. Reserve room for however many there are. */
+.sidebar_pog62O:has(.panels_pog62O .buttons_g6VwXp > :nth-child(4)) {
+  --combined-bottom: calc((48px * 4) + (var(--inner-secondary) * 5));
+}
+.sidebar_pog62O:has(.panels_pog62O .buttons_g6VwXp > :nth-child(5)) {
+  --combined-bottom: calc((48px * 5) + (var(--inner-secondary) * 6));
+}
+
+/* A hairline between the pinned buttons and the servers, where the gaps
+   used to be. */
+.guilds_pog62O .tutorialContainer_1IyMuq {
+  box-shadow: 0 1px 0 var(--ap-edge);
+}
+.panels_pog62O > .container_g6VwXp .buttons_g6VwXp {
+  box-shadow: 0 -1px 0 var(--ap-edge);
+}
+
+/* CreArts paints every thin sidebar scroller with !important, which put a
+   dark box behind the server list; only the server list is cleared here
+   (the selector is as specific as CreArts' so this one wins). */
+.sidebar_pog62O .guilds_pog62O .thin_tqapBM.scrollerBase_tqapBM,
+.sidebar_pog62O .guilds_pog62O .scroller_5dqHTG {
+  background: transparent !important;
+}
+
+/* CreArts' chat-button strip was a dark box; make it the same glass as the
+   message bar it sits in. */
+:is(.chat_z_gUBg, .chat_fjXxyy) .buttons_2x8-Qn {
+  background: transparent;
+}

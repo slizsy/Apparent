@@ -1,0 +1,18 @@
+/* ── CreArts modules ─────────────────────────────────────────────────────────
+   CreArts by corellan & fractyre (MIT): https://github.com/Fractyre/CreArts-Discord
+   Loaded straight from CreArts' own site, so it stays up to date. Add "/*" in
+   front of a line to switch that module off. Buttons are hidden by Apparent's
+   declutter switches further down, so CreArts' "remove" modules aren't needed. */
+
+/* Layout: server list and channels combined into one floating panel */
+@import url("https://fractyre.github.io/CreArts-Discord/modules/alignment/left/combined.css");
+/* Replacements */
+@import url("https://fractyre.github.io/CreArts-Discord/modules/replace/dash.css");
+@import url("https://fractyre.github.io/CreArts-Discord/modules/replace/edited.css");
+@import url("https://fractyre.github.io/CreArts-Discord/modules/replace/icons.css");
+/* Custom touches */
+@import url("https://fractyre.github.io/CreArts-Discord/modules/custom/tags.css");
+@import url("https://fractyre.github.io/CreArts-Discord/modules/custom/server.css");
+@import url("https://fractyre.github.io/CreArts-Discord/modules/custom/user.css");
+/* CreArts core (must stay on) */
+@import url("https://fractyre.github.io/CreArts-Discord/src/source.css");
