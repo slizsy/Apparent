@@ -1,0 +1,36 @@
+/* ── Floating glass ─────────────────────────────────────────────────────────
+   Menus, tooltips and popouts are small and short-lived, so they are the one
+   place Apparent uses a real frosted blur. Set --apparent-floating-filter to
+   none to turn it off. */
+
+/* Everything Discord opens on top of the app (Settings, modals, popouts,
+   menus) lives in its layer container or a dialog. Panels inside those use
+   the solid floating glass, so the chat behind can never bleed through. */
+:is(.layerContainer_VVADeK, [role="dialog"]):not(#apparent) {
+  --background-base-lowest: var(--ap-glass-float);
+  --background-base-lower: var(--ap-glass-float);
+  --background-base-low: var(--ap-glass-float-top);
+  --chat-background-default: var(--ap-glass-float-top);
+  --card-background-default: var(--ap-glass-float-top);
+  --panel-bg: var(--ap-glass-float);
+}
+
+/* The Settings window's content panel, named directly as a second guard. */
+.containerSidenav_XtY2mm {
+  background: var(--ap-glass-float);
+}
+
+[role="menu"],
+[role="tooltip"],
+.menu_M3qk4j,
+.tooltip_ZDdyhE,
+.popout_p-On7- {
+  backdrop-filter: var(--apparent-floating-filter);
+  border: 1px solid var(--ap-edge);
+}
+
+/* Sticky headers inside pickers must stay solid or rows scroll through them. */
+.categoryHeader_3dKq9h,
+.sectionContainer_-SUGNi {
+  background-color: var(--ap-glass-float-top);
+}
