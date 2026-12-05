@@ -1,0 +1,68 @@
+/* ── Palette ────────────────────────────────────────────────────────────────
+   Discord builds every surface colour from a neutral grey plus the colour
+   picked in Appearance (--custom-theme-base-color). Apparent uses the same
+   recipe, so a colour theme tints the glass too, and switching themes or
+   light/dark just recomputes these variables: no reload, nothing stuck.
+
+   :not(#apparent) adds an id's worth of specificity so these win over
+   Discord's own theme rules without needing !important.                     */
+
+:root:not(#apparent) {
+  /* Accent, kept bright enough to read on glass whatever the theme picks. */
+  --ap-accent: oklch(from var(--apparent-accent) clamp(0.62, l, 0.8) max(c, 0.08) h);
+  --ap-accent-2: oklch(from var(--apparent-accent-2) clamp(0.5, l, 0.78) max(c, 0.08) h);
+  --ap-accent-soft: color-mix(in srgb, var(--ap-accent) 22%, transparent);
+  --ap-accent-faint: color-mix(in srgb, var(--ap-accent) 11%, transparent);
+}
+
+/* "ink" = the colour the glass is made of; "ink-raised" is for things above it.
+   "veil" dims the wallpaper; "lift" lightens raised glass (swapped on light). */
+.theme-dark:not(#apparent) {
+  --ap-ink: color-mix(in oklab, var(--neutral-73) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-ink-raised: color-mix(in oklab, var(--neutral-64) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-veil: #000;
+  --ap-lift: #fff;
+  --ap-edge: rgb(255 255 255 / 0.07);
+  --ap-glow-strength: 85%;
+}
+.theme-darker:not(#apparent) {
+  --ap-ink: color-mix(in oklab, var(--neutral-92) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-ink-raised: color-mix(in oklab, var(--neutral-79) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-veil: #000;
+  --ap-lift: #fff;
+  --ap-edge: rgb(255 255 255 / 0.06);
+  --ap-glow-strength: 85%;
+}
+.theme-midnight:not(#apparent) {
+  --ap-ink: color-mix(in oklab, var(--neutral-100) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-ink-raised: color-mix(in oklab, var(--neutral-92) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-veil: #000;
+  --ap-lift: #fff;
+  --ap-edge: rgb(255 255 255 / 0.08);
+  --ap-glow-strength: 80%;
+}
+.theme-light:not(#apparent) {
+  --ap-ink: color-mix(in oklab, var(--neutral-4) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-ink-raised: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-veil: #fff;
+  --ap-lift: #000;
+  --ap-edge: rgb(0 0 0 / 0.08);
+  --ap-glow-strength: 70%;
+}
+
+/* Glass levels and the backdrop, worked out once per theme. */
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(#apparent) {
+  --ap-glass-panel: color-mix(in srgb, var(--ap-ink) var(--apparent-glass-panels), transparent);
+  --ap-glass-chat: color-mix(in srgb, var(--ap-ink) var(--apparent-glass-chat), transparent);
+  --ap-glass-card: color-mix(in srgb, var(--ap-ink-raised) var(--apparent-glass-cards), transparent);
+  --ap-glass-float: color-mix(in srgb, var(--ap-ink-raised) var(--apparent-glass-floating), transparent);
+  --ap-glass-float-top: color-mix(in oklab, var(--ap-glass-float), var(--ap-lift) 5%);
+  --ap-shade: color-mix(in srgb, var(--ap-veil) var(--apparent-shade), transparent);
+  --ap-glow:
+    radial-gradient(60% 80% at 0% 0%, color-mix(in oklab, var(--ap-accent) var(--ap-glow-strength), transparent), transparent),
+    radial-gradient(55% 75% at 100% 100%, color-mix(in oklab, var(--ap-accent-2) var(--ap-glow-strength), transparent), transparent),
+    radial-gradient(45% 60% at 95% 5%, color-mix(in oklab, var(--ap-accent-2) calc(var(--ap-glow-strength) * 0.6), transparent), transparent),
+    radial-gradient(50% 65% at 10% 100%, color-mix(in oklab, var(--ap-accent) calc(var(--ap-glow-strength) * 0.55), transparent), transparent),
+    radial-gradient(70% 70% at 55% 50%, color-mix(in oklab, var(--ap-accent) calc(var(--ap-glow-strength) * 0.35), transparent), transparent),
+    var(--ap-ink);
+}

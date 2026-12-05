@@ -1,0 +1,43 @@
+/* ┌──────────────────────────────────────────────────────────────────────────┐
+   │  SETTINGS: change the values below, save, and Discord updates instantly.  │
+   └──────────────────────────────────────────────────────────────────────────┘ */
+:root {
+  /* ── Colour ──────────────────────────────────────────────────────────────
+     By default the accent follows Discord: User Settings > Appearance > Color.
+     Pick a red theme there and Apparent turns red. To pin your own colour
+     instead, replace the value with one, e.g.  --apparent-accent: #ff4d6d;   */
+  --apparent-accent: var(--custom-theme-primary-color, #8c7cff);
+  --apparent-accent-2: var(--custom-theme-secondary-color, oklch(from var(--apparent-accent) l c calc(h + 60)));
+
+  /* ── Wallpaper (what you see through the glass) ──────────────────────────
+     none            = a soft glow made from the two accent colours
+     url(https://…)  = your own picture (must be an https link)               */
+  --apparent-wallpaper: none;
+  --apparent-wallpaper-position: center;
+  /* none, or e.g. blur(12px). The wallpaper is one still layer, so this is cheap. */
+  --apparent-wallpaper-filter: none;
+  /* How much the wallpaper is dimmed (lightened on the light theme). */
+  --apparent-shade: 45%;
+
+  /* ── Glass ───────────────────────────────────────────────────────────────
+     How solid each layer is: 0% = fully clear, 100% = solid.               */
+  --apparent-glass-panels: 50%;   /* server list, channels, members */
+  --apparent-glass-chat: 30%;     /* the message area */
+  --apparent-glass-cards: 55%;    /* chat box, embeds, cards, settings rows */
+  --apparent-glass-floating: 88%; /* menus, popouts, tooltips, modals */
+  /* Frosted blur behind menus and popouts only (never behind big panels, which
+     keeps scrolling smooth). Use none for the fastest setting.             */
+  --apparent-floating-filter: blur(18px) saturate(140%);
+  --apparent-radius: 12px;
+
+  /* ── Font ──────────────────────────────────────────────────────────────── */
+  /* e.g. "Franklin Gothic Medium" (comes with Windows); keep the fallbacks after it. */
+  --apparent-font: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* ── Declutter: on = hide, off = show ────────────────────────────────── */
+  --apparent-hide-gift-button: on;
+  --apparent-hide-sticker-button: on;
+  --apparent-hide-gif-button: off;
+  --apparent-hide-apps-button: off;
+  --apparent-hide-help-button: on;
+}
