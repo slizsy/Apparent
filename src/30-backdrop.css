@@ -1,0 +1,30 @@
+/* ── Backdrop ───────────────────────────────────────────────────────────────
+   The whole app is painted once, on Discord's own background layer: your
+   wallpaper (or the accent glow), dimmed by the shade. Panels on top are
+   simply see-through colours, so nothing re-blurs while you scroll. The
+   window itself stays solid; you never see your desktop through Discord. */
+
+html,
+body,
+#app-mount {
+  background: var(--ap-ink, #111214);
+}
+
+.bg_Fd0FEH {
+  background:
+    linear-gradient(var(--ap-shade), var(--ap-shade)),
+    var(--apparent-wallpaper) var(--apparent-wallpaper-position) / cover no-repeat,
+    var(--ap-glow);
+  filter: var(--apparent-wallpaper-filter);
+  /* A little overscan so a blurred edge never shows a seam. */
+  inset: -40px;
+}
+
+/* Full-screen layers (Settings) carry their own copy of the backdrop, so the
+   chat underneath can never show through while they slide in. */
+.layers_Fd0FEH > .layer_Fd0FEH:not(.baseLayer_Fd0FEH) {
+  background:
+    linear-gradient(var(--ap-shade), var(--ap-shade)),
+    var(--apparent-wallpaper) var(--apparent-wallpaper-position) / cover no-repeat,
+    var(--ap-glow);
+}
