@@ -1,0 +1,420 @@
+/* Apparent 1.0.0 | https://github.com/slizsy/Apparent | MIT */
+
+/* ── Palette ────────────────────────────────────────────────────────────────
+   Discord builds every surface colour from a neutral grey plus the colour
+   picked in Appearance (--custom-theme-base-color). Apparent uses the same
+   recipe, so a colour theme tints the glass too, and switching themes or
+   light/dark just recomputes these variables: no reload, nothing stuck.
+
+   :not(#apparent) adds an id's worth of specificity so these win over
+   Discord's own theme rules without needing !important.                     */
+
+:root:not(#apparent) {
+  /* Accent, kept bright enough to read on glass whatever the theme picks. */
+  --ap-accent: oklch(from var(--apparent-accent) clamp(0.62, l, 0.8) max(c, 0.08) h);
+  --ap-accent-2: oklch(from var(--apparent-accent-2) clamp(0.5, l, 0.78) max(c, 0.08) h);
+  --ap-accent-soft: color-mix(in srgb, var(--ap-accent) 22%, transparent);
+  --ap-accent-faint: color-mix(in srgb, var(--ap-accent) 11%, transparent);
+}
+
+/* "ink" = the colour the glass is made of; "ink-raised" is for things above it.
+   "veil" dims the wallpaper; "lift" lightens raised glass (swapped on light). */
+.theme-dark:not(#apparent) {
+  --ap-ink: color-mix(in oklab, var(--neutral-73) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-ink-raised: color-mix(in oklab, var(--neutral-64) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-veil: #000;
+  --ap-lift: #fff;
+  --ap-edge: rgb(255 255 255 / 0.07);
+  --ap-glow-strength: 85%;
+}
+.theme-darker:not(#apparent) {
+  --ap-ink: color-mix(in oklab, var(--neutral-92) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-ink-raised: color-mix(in oklab, var(--neutral-79) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-veil: #000;
+  --ap-lift: #fff;
+  --ap-edge: rgb(255 255 255 / 0.06);
+  --ap-glow-strength: 85%;
+}
+.theme-midnight:not(#apparent) {
+  --ap-ink: color-mix(in oklab, var(--neutral-100) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-ink-raised: color-mix(in oklab, var(--neutral-92) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-veil: #000;
+  --ap-lift: #fff;
+  --ap-edge: rgb(255 255 255 / 0.08);
+  --ap-glow-strength: 80%;
+}
+.theme-light:not(#apparent) {
+  --ap-ink: color-mix(in oklab, var(--neutral-4) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-ink-raised: color-mix(in oklab, var(--neutral-1) 100%, var(--custom-theme-base-color, #000) var(--custom-theme-base-color-amount, 0%));
+  --ap-veil: #fff;
+  --ap-lift: #000;
+  --ap-edge: rgb(0 0 0 / 0.08);
+  --ap-glow-strength: 70%;
+}
+
+/* Glass levels and the backdrop, worked out once per theme. */
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(#apparent) {
+  --ap-glass-panel: color-mix(in srgb, var(--ap-ink) var(--apparent-glass-panels), transparent);
+  --ap-glass-chat: color-mix(in srgb, var(--ap-ink) var(--apparent-glass-chat), transparent);
+  --ap-glass-card: color-mix(in srgb, var(--ap-ink-raised) var(--apparent-glass-cards), transparent);
+  --ap-glass-float: color-mix(in srgb, var(--ap-ink-raised) var(--apparent-glass-floating), transparent);
+  --ap-glass-float-top: color-mix(in oklab, var(--ap-glass-float), var(--ap-lift) 5%);
+  --ap-shade: color-mix(in srgb, var(--ap-veil) var(--apparent-shade), transparent);
+  --ap-glow:
+    radial-gradient(60% 80% at 0% 0%, color-mix(in oklab, var(--ap-accent) var(--ap-glow-strength), transparent), transparent),
+    radial-gradient(55% 75% at 100% 100%, color-mix(in oklab, var(--ap-accent-2) var(--ap-glow-strength), transparent), transparent),
+    radial-gradient(45% 60% at 95% 5%, color-mix(in oklab, var(--ap-accent-2) calc(var(--ap-glow-strength) * 0.6), transparent), transparent),
+    radial-gradient(50% 65% at 10% 100%, color-mix(in oklab, var(--ap-accent) calc(var(--ap-glow-strength) * 0.55), transparent), transparent),
+    radial-gradient(70% 70% at 55% 50%, color-mix(in oklab, var(--ap-accent) calc(var(--ap-glow-strength) * 0.35), transparent), transparent),
+    var(--ap-ink);
+}
+
+/* ── Surfaces ───────────────────────────────────────────────────────────────
+   Instead of chasing hundreds of class names, Apparent re-points Discord's
+   own surface variables at the glass levels. Everything Discord paints with
+   them (now and after most updates) turns to glass automatically.          */
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(#apparent) {
+  /* The frame (title bar, server list) sits straight on the wallpaper. */
+  --app-frame-background: transparent;
+  --background-base-lowest: transparent;
+  --home-background: transparent;
+
+  /* Panels: channel list, member list, DM list. */
+  --background-base-lower: var(--ap-glass-panel);
+  --panel-bg: var(--ap-glass-panel);
+
+  /* Things that sit on a panel: chat box, cards, settings rows. */
+  --background-base-low: var(--ap-glass-card);
+  --chat-background-default: var(--ap-glass-card);
+  --card-background-default: var(--ap-glass-card);
+
+  /* Floating things: menus, popouts, modals, tooltips. These stay mostly
+     solid so text under them never bleeds through. */
+  --background-surface-high: var(--ap-glass-float);
+  --background-surface-higher: var(--ap-glass-float);
+  --background-surface-highest: var(--ap-glass-float-top);
+  --modal-background: var(--ap-glass-float);
+  --modal-footer-background: transparent;
+  --bg-surface-raised: var(--ap-glass-float);
+
+  /* Colour themes paint their own gradient on every panel. Apparent already
+     draws that gradient once, behind everything, so switch those off and let
+     Discord fall back to the glass variables above. ("initial" makes var()
+     use its fallback.) */
+  --background-gradient-lowest: initial;
+  --background-gradient-lower: initial;
+  --background-gradient-low: initial;
+  --background-gradient-high: initial;
+  --background-gradient-higher: initial;
+  --background-gradient-highest: initial;
+  --background-gradient-chat: initial;
+  --background-gradient-app-frame: initial;
+
+  /* Accent touches that Discord mixes from fixed blurple percentages. */
+  --text-link: color-mix(in oklab, var(--ap-accent), var(--ap-lift) 25%);
+  --mention-background: var(--ap-accent-soft);
+  --message-highlight-background-default: var(--ap-accent-faint);
+  --message-highlight-background-hover: color-mix(in srgb, var(--ap-accent) 15%, transparent);
+  --reaction-background-reacted-default: var(--ap-accent-soft);
+  --reaction-background-reacted-hover: color-mix(in srgb, var(--ap-accent) 30%, transparent);
+  --togglebutton-background-selected: var(--ap-accent-faint);
+  --togglebutton-background-selected-hover: var(--ap-accent-soft);
+
+  /* Quiet scrollbars. */
+  --scrollbar-auto-track: transparent;
+  --scrollbar-auto-thumb: color-mix(in srgb, var(--ap-veil) 28%, transparent);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-thin-thumb: color-mix(in srgb, var(--ap-veil) 28%, transparent);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: color-mix(in srgb, var(--ap-veil) 28%, transparent);
+}
+
+/* Discord's light theme reuses near-white for both levels; give its glass a
+   touch more body so dark text stays crisp. */
+.theme-light:not(#apparent) {
+  --scrollbar-auto-thumb: color-mix(in srgb, #000 22%, transparent);
+  --scrollbar-thin-thumb: color-mix(in srgb, #000 22%, transparent);
+  --scrollbar-auto-scrollbar-color-thumb: color-mix(in srgb, #000 22%, transparent);
+}
+
+/* The message area gets its own (lighter) glass. */
+.chatContent_z_gUBg {
+  background: var(--ap-glass-chat);
+}
+
+/* A hairline highlight along the top edge of each panel reads as glass. */
+.sidebar_pog62O,
+.chat_z_gUBg,
+.container_86es0b {
+  box-shadow: inset 0 1px 0 var(--ap-edge);
+}
+
+.chat_z_gUBg {
+  border-start-start-radius: var(--apparent-radius);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ap-accent) 40%, transparent);
+}
+
+/* ── Backdrop ───────────────────────────────────────────────────────────────
+   The whole app is painted once, on Discord's own background layer: your
+   wallpaper (or the accent glow), dimmed by the shade. Panels on top are
+   simply see-through colours, so nothing re-blurs while you scroll. The
+   window itself stays solid; you never see your desktop through Discord. */
+
+html,
+body,
+#app-mount {
+  background: var(--ap-ink, #111214);
+}
+
+.bg_Fd0FEH {
+  background:
+    linear-gradient(var(--ap-shade), var(--ap-shade)),
+    var(--apparent-wallpaper) var(--apparent-wallpaper-position) / cover no-repeat,
+    var(--ap-glow);
+  filter: var(--apparent-wallpaper-filter);
+  /* A little overscan so a blurred edge never shows a seam. */
+  inset: -40px;
+}
+
+/* Full-screen layers (Settings) carry their own copy of the backdrop, so the
+   chat underneath can never show through while they slide in. */
+.layers_Fd0FEH > .layer_Fd0FEH:not(.baseLayer_Fd0FEH) {
+  background:
+    linear-gradient(var(--ap-shade), var(--ap-shade)),
+    var(--apparent-wallpaper) var(--apparent-wallpaper-position) / cover no-repeat,
+    var(--ap-glow);
+}
+
+/* ── Floating glass ─────────────────────────────────────────────────────────
+   Menus, tooltips and popouts are small and short-lived, so they are the one
+   place Apparent uses a real frosted blur. Set --apparent-floating-filter to
+   none to turn it off. */
+
+/* Everything Discord opens on top of the app (Settings, modals, popouts,
+   menus) lives in its layer container or a dialog. Panels inside those use
+   the solid floating glass, so the chat behind can never bleed through. */
+:is(.layerContainer_VVADeK, [role="dialog"]):not(#apparent) {
+  --background-base-lowest: var(--ap-glass-float);
+  --background-base-lower: var(--ap-glass-float);
+  --background-base-low: var(--ap-glass-float-top);
+  --chat-background-default: var(--ap-glass-float-top);
+  --card-background-default: var(--ap-glass-float-top);
+  --panel-bg: var(--ap-glass-float);
+}
+
+/* The Settings window's content panel, named directly as a second guard. */
+.containerSidenav_XtY2mm {
+  background: var(--ap-glass-float);
+}
+
+[role="menu"],
+[role="tooltip"],
+.menu_M3qk4j,
+.tooltip_ZDdyhE,
+.popout_p-On7- {
+  backdrop-filter: var(--apparent-floating-filter);
+  border: 1px solid var(--ap-edge);
+}
+
+/* Sticky headers inside pickers must stay solid or rows scroll through them. */
+.categoryHeader_3dKq9h,
+.sectionContainer_-SUGNi {
+  background-color: var(--ap-glass-float-top);
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────────
+   Only transform and opacity are animated (the two things the GPU does for
+   free), and only when Discord's own "reduced motion" setting is off
+   (Discord marks that with .full-motion on the page). */
+
+/* Servers fade and shrink as they scroll past the top or bottom of the
+   list, so nothing is ever cut in half at the edge. Driven by the scroll
+   position itself; no script, nothing runs while the list is still. The
+   pinned buttons (home, explore, add) are left alone. */
+@keyframes ap-edge {
+  entry 0% { opacity: 0; scale: 0.6; }
+  entry 100% { opacity: 1; scale: 1; }
+  exit 0% { opacity: 1; scale: 1; }
+  exit 100% { opacity: 0; scale: 0.6; }
+}
+.full-motion :is(.listItem_rwEpIL, .folderGroup_RTMSuZ):not(
+    .folderGroup_RTMSuZ .listItem_rwEpIL,
+    .tutorialContainer_1IyMuq .listItem_rwEpIL,
+    :has([data-list-item-id="guildsnav___guild-discover-button"], [data-list-item-id="guildsnav___create-join-button"])
+  ) {
+  animation: ap-edge linear both;
+  animation-timeline: view();
+}
+
+/* Server icons lift on hover and press in when clicked, with a little spring. */
+.full-motion .blobContainer_IaPwK5 {
+  transition: scale 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), translate 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.full-motion .blobContainer_IaPwK5:hover {
+  scale: 1.07;
+  translate: 0 -1px;
+}
+.full-motion .blobContainer_IaPwK5:active {
+  scale: 0.94;
+  transition-duration: 0.08s;
+}
+
+/* Mic, headphones, settings and friends: a soft glass chip fades in on hover. */
+.full-motion .button_Y-8oZW {
+  transition: background-color 0.2s ease, color 0.2s ease, scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.full-motion .button_Y-8oZW:active {
+  scale: 0.92;
+}
+
+/* Channels slide a touch to the right on hover. */
+.full-motion .wrapper_TNyK-N .link_TNyK-N {
+  transition: translate 0.18s ease;
+}
+.full-motion .wrapper_TNyK-N:hover .link_TNyK-N {
+  translate: 2px 0;
+}
+
+/* Panels rise in once when they appear (app start, switching servers). */
+@keyframes ap-rise {
+  from { opacity: 0; translate: 0 6px; }
+}
+.full-motion :is(.sidebar_pog62O, .chatContent_z_gUBg, .container_86es0b) {
+  animation: ap-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* Menus and popouts pop in. */
+@keyframes ap-pop {
+  from { opacity: 0; scale: 0.97; }
+}
+.full-motion :is([role="menu"], .popout_p-On7-) {
+  animation: ap-pop 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+/* ── Accent ramp ── generated by tools/ramp.py, do not edit by hand. ──────────
+   Discord's buttons, links, toggles and focus rings all read these steps,
+   so re-deriving them from the accent recolours all of it at once. */
+:root:not(#apparent) {
+  --blurple-1: color-mix(in oklab, var(--ap-accent), #fff 93%);
+  --blurple-3: color-mix(in oklab, var(--ap-accent), #fff 89%);
+  --blurple-4: color-mix(in oklab, var(--ap-accent), #fff 87%);
+  --blurple-5: color-mix(in oklab, var(--ap-accent), #fff 86%);
+  --blurple-7: color-mix(in oklab, var(--ap-accent), #fff 82%);
+  --blurple-8: color-mix(in oklab, var(--ap-accent), #fff 80%);
+  --blurple-10: color-mix(in oklab, var(--ap-accent), #fff 76%);
+  --blurple-12: color-mix(in oklab, var(--ap-accent), #fff 72%);
+  --blurple-13: color-mix(in oklab, var(--ap-accent), #fff 70%);
+  --blurple-14: color-mix(in oklab, var(--ap-accent), #fff 68%);
+  --blurple-15: color-mix(in oklab, var(--ap-accent), #fff 66%);
+  --blurple-19: color-mix(in oklab, var(--ap-accent), #fff 59%);
+  --blurple-20: color-mix(in oklab, var(--ap-accent), #fff 57%);
+  --blurple-21: color-mix(in oklab, var(--ap-accent), #fff 55%);
+  --blurple-23: color-mix(in oklab, var(--ap-accent), #fff 51%);
+  --blurple-24: color-mix(in oklab, var(--ap-accent), #fff 49%);
+  --blurple-25: color-mix(in oklab, var(--ap-accent), #fff 48%);
+  --blurple-26: color-mix(in oklab, var(--ap-accent), #fff 46%);
+  --blurple-28: color-mix(in oklab, var(--ap-accent), #fff 42%);
+  --blurple-29: color-mix(in oklab, var(--ap-accent), #fff 40%);
+  --blurple-30: color-mix(in oklab, var(--ap-accent), #fff 38%);
+  --blurple-33: color-mix(in oklab, var(--ap-accent), #fff 32%);
+  --blurple-36: color-mix(in oklab, var(--ap-accent), #fff 27%);
+  --blurple-38: color-mix(in oklab, var(--ap-accent), #fff 23%);
+  --blurple-41: color-mix(in oklab, var(--ap-accent), #fff 17%);
+  --blurple-44: color-mix(in oklab, var(--ap-accent), #fff 11%);
+  --blurple-45: color-mix(in oklab, var(--ap-accent), #fff 10%);
+  --blurple-50: var(--ap-accent);
+  --blurple-53: color-mix(in oklab, var(--ap-accent), #000 5%);
+  --blurple-54: color-mix(in oklab, var(--ap-accent), #000 7%);
+  --blurple-59: color-mix(in oklab, var(--ap-accent), #000 16%);
+  --blurple-60: color-mix(in oklab, var(--ap-accent), #000 18%);
+  --blurple-61: color-mix(in oklab, var(--ap-accent), #000 20%);
+  --blurple-62: color-mix(in oklab, var(--ap-accent), #000 22%);
+  --blurple-63: color-mix(in oklab, var(--ap-accent), #000 23%);
+  --blurple-65: color-mix(in oklab, var(--ap-accent), #000 27%);
+  --blurple-70: color-mix(in oklab, var(--ap-accent), #000 36%);
+  --blurple-71: color-mix(in oklab, var(--ap-accent), #000 38%);
+  --blurple-74: color-mix(in oklab, var(--ap-accent), #000 43%);
+  --blurple-75: color-mix(in oklab, var(--ap-accent), #000 45%);
+  --blurple-80: color-mix(in oklab, var(--ap-accent), #000 54%);
+  --blurple-81: color-mix(in oklab, var(--ap-accent), #000 56%);
+  --blurple-82: color-mix(in oklab, var(--ap-accent), #000 58%);
+  --blurple-83: color-mix(in oklab, var(--ap-accent), #000 59%);
+  --blurple-84: color-mix(in oklab, var(--ap-accent), #000 61%);
+  --blurple-85: color-mix(in oklab, var(--ap-accent), #000 63%);
+  --blurple-86: color-mix(in oklab, var(--ap-accent), #000 65%);
+  --blurple-91: color-mix(in oklab, var(--ap-accent), #000 74%);
+  --blurple-95: color-mix(in oklab, var(--ap-accent), #000 81%);
+  --blurple-96: color-mix(in oklab, var(--ap-accent), #000 83%);
+  --blurple-99: color-mix(in oklab, var(--ap-accent), #000 88%);
+  --brand-100: var(--blurple-1);
+  --brand-130: var(--blurple-1);
+  --brand-160: var(--blurple-1);
+  --brand-200: var(--blurple-4);
+  --brand-230: var(--blurple-7);
+  --brand-260: var(--blurple-10);
+  --brand-300: var(--blurple-15);
+  --brand-330: var(--blurple-21);
+  --brand-345: var(--blurple-26);
+  --brand-360: var(--blurple-29);
+  --brand-400: var(--blurple-38);
+  --brand-430: var(--blurple-41);
+  --brand-460: var(--blurple-45);
+  --brand-500: var(--blurple-50);
+  --brand-530: var(--blurple-54);
+  --brand-560: var(--blurple-59);
+  --brand-600: var(--blurple-65);
+  --brand-630: var(--blurple-70);
+  --brand-660: var(--blurple-74);
+  --brand-700: var(--blurple-81);
+  --brand-730: var(--blurple-82);
+  --brand-760: var(--blurple-84);
+  --brand-800: var(--blurple-86);
+  --brand-830: var(--blurple-91);
+  --brand-860: var(--blurple-96);
+  --brand-900: var(--blurple-99);
+}
+
+/* ── Font ───────────────────────────────────────────────────────────────── */
+:root:not(#apparent) {
+  --font-primary: var(--apparent-font);
+  --font-display: var(--apparent-font);
+}
+
+/* ── Declutter ──────────────────────────────────────────────────────────────
+   Each switch in the settings is read with a style query, so turning one
+   on or off takes effect as soon as you save. Discord labels these buttons
+   in your language; English labels are matched here. Each button's wrapper
+   is hidden too, so no empty gap is left behind. */
+@container style(--apparent-hide-gift-button: on) {
+  [aria-label="Send a gift"],
+  [class*="buttons_"] > div:has([aria-label="Send a gift"]) {
+    display: none;
+  }
+}
+@container style(--apparent-hide-sticker-button: on) {
+  [aria-label="Open sticker picker"],
+  [class*="buttons_"] > div:has([aria-label="Open sticker picker"]) {
+    display: none;
+  }
+}
+@container style(--apparent-hide-gif-button: on) {
+  [aria-label="Open GIF picker"],
+  [class*="buttons_"] > div:has([aria-label="Open GIF picker"]) {
+    display: none;
+  }
+}
+@container style(--apparent-hide-apps-button: on) {
+  [aria-label="Apps"],
+  [class*="buttons_"] > div:has([aria-label="Apps"]) {
+    display: none;
+  }
+}
+@container style(--apparent-hide-help-button: on) {
+  a[href="https://support.discord.com"] {
+    display: none;
+  }
+}
