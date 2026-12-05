@@ -1,0 +1,88 @@
+/* ── Surfaces ───────────────────────────────────────────────────────────────
+   Instead of chasing hundreds of class names, Apparent re-points Discord's
+   own surface variables at the glass levels. Everything Discord paints with
+   them (now and after most updates) turns to glass automatically.          */
+
+:is(.theme-dark, .theme-darker, .theme-midnight, .theme-light):not(#apparent) {
+  /* The frame (title bar, server list) sits straight on the wallpaper. */
+  --app-frame-background: transparent;
+  --background-base-lowest: transparent;
+  --home-background: transparent;
+
+  /* Panels: channel list, member list, DM list. */
+  --background-base-lower: var(--ap-glass-panel);
+  --panel-bg: var(--ap-glass-panel);
+
+  /* Things that sit on a panel: chat box, cards, settings rows. */
+  --background-base-low: var(--ap-glass-card);
+  --chat-background-default: var(--ap-glass-card);
+  --card-background-default: var(--ap-glass-card);
+
+  /* Floating things: menus, popouts, modals, tooltips. These stay mostly
+     solid so text under them never bleeds through. */
+  --background-surface-high: var(--ap-glass-float);
+  --background-surface-higher: var(--ap-glass-float);
+  --background-surface-highest: var(--ap-glass-float-top);
+  --modal-background: var(--ap-glass-float);
+  --modal-footer-background: transparent;
+  --bg-surface-raised: var(--ap-glass-float);
+
+  /* Colour themes paint their own gradient on every panel. Apparent already
+     draws that gradient once, behind everything, so switch those off and let
+     Discord fall back to the glass variables above. ("initial" makes var()
+     use its fallback.) */
+  --background-gradient-lowest: initial;
+  --background-gradient-lower: initial;
+  --background-gradient-low: initial;
+  --background-gradient-high: initial;
+  --background-gradient-higher: initial;
+  --background-gradient-highest: initial;
+  --background-gradient-chat: initial;
+  --background-gradient-app-frame: initial;
+
+  /* Accent touches that Discord mixes from fixed blurple percentages. */
+  --text-link: color-mix(in oklab, var(--ap-accent), var(--ap-lift) 25%);
+  --mention-background: var(--ap-accent-soft);
+  --message-highlight-background-default: var(--ap-accent-faint);
+  --message-highlight-background-hover: color-mix(in srgb, var(--ap-accent) 15%, transparent);
+  --reaction-background-reacted-default: var(--ap-accent-soft);
+  --reaction-background-reacted-hover: color-mix(in srgb, var(--ap-accent) 30%, transparent);
+  --togglebutton-background-selected: var(--ap-accent-faint);
+  --togglebutton-background-selected-hover: var(--ap-accent-soft);
+
+  /* Quiet scrollbars. */
+  --scrollbar-auto-track: transparent;
+  --scrollbar-auto-thumb: color-mix(in srgb, var(--ap-veil) 28%, transparent);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-thin-thumb: color-mix(in srgb, var(--ap-veil) 28%, transparent);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: color-mix(in srgb, var(--ap-veil) 28%, transparent);
+}
+
+/* Discord's light theme reuses near-white for both levels; give its glass a
+   touch more body so dark text stays crisp. */
+.theme-light:not(#apparent) {
+  --scrollbar-auto-thumb: color-mix(in srgb, #000 22%, transparent);
+  --scrollbar-thin-thumb: color-mix(in srgb, #000 22%, transparent);
+  --scrollbar-auto-scrollbar-color-thumb: color-mix(in srgb, #000 22%, transparent);
+}
+
+/* The message area gets its own (lighter) glass. */
+.chatContent_z_gUBg {
+  background: var(--ap-glass-chat);
+}
+
+/* A hairline highlight along the top edge of each panel reads as glass. */
+.sidebar_pog62O,
+.chat_z_gUBg,
+.container_86es0b {
+  box-shadow: inset 0 1px 0 var(--ap-edge);
+}
+
+.chat_z_gUBg {
+  border-start-start-radius: var(--apparent-radius);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ap-accent) 40%, transparent);
+}
