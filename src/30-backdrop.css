@@ -32,3 +32,13 @@ body,
     var(--apparent-wallpaper) var(--apparent-wallpaper-position) / cover no-repeat,
     var(--ap-glow);
 }
+
+/* Scrolling. Discord's lists are see-through here, and on a 100%-scaled
+   screen Chromium won't GPU-scroll a list without a solid background (it
+   keeps LCD text sharp instead), so every scroll frame was repainted on the
+   CPU. will-change: transform is an explicit compositing hint, which Chromium
+   always honours, so the lists scroll on the GPU again. Text in them uses
+   greyscale smoothing instead of LCD, which is hard to tell apart. */
+.scrollerBase_tqapBM {
+  will-change: transform;
+}

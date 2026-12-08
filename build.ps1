@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
 $Repo = 'slizsy/Apparent'   # your GitHub "user/repo"
-$Version = '1.0.1'
+$Version = '1.0.2'
 # jsDelivr minifies the file on the fly when .min is added to its name.
 $Import = "https://cdn.jsdelivr.net/gh/$Repo@main/dist/apparent.min.css"
 
