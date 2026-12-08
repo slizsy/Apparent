@@ -1,7 +1,7 @@
 /**
  * @name Apparent x CreArts
  * @author slizsy
- * @version 1.0.0
+ * @version 1.0.1
  * @description CreArts' layout with Apparent's glass. Glass for Discord that follows your Appearance settings: pick a colour theme and the glass, glow and accent change with it.
  * @source https://github.com/slizsy/Apparent
  */
@@ -247,6 +247,10 @@ body,
   filter: var(--apparent-wallpaper-filter);
   /* A little overscan so a blurred edge never shows a seam. */
   inset: -40px;
+  /* Give the backdrop its own GPU layer: the glow gradients and any wallpaper
+     blur are drawn once, instead of again whenever something above repaints
+     (hovers, typing, new messages). */
+  will-change: transform;
 }
 
 /* Full-screen layers (Settings) carry their own copy of the backdrop, so the

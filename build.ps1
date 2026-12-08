@@ -8,8 +8,9 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
 $Repo = 'slizsy/Apparent'   # your GitHub "user/repo"
-$Version = '1.0.0'
-$Import = "https://cdn.jsdelivr.net/gh/$Repo@main/dist/apparent.css"
+$Version = '1.0.1'
+# jsDelivr minifies the file on the fly when .min is added to its name.
+$Import = "https://cdn.jsdelivr.net/gh/$Repo@main/dist/apparent.min.css"
 
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 function Read-Src($name) { [IO.File]::ReadAllText((Join-Path $PSScriptRoot "src\$name"), $utf8).TrimEnd() }

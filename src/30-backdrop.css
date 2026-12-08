@@ -18,6 +18,10 @@ body,
   filter: var(--apparent-wallpaper-filter);
   /* A little overscan so a blurred edge never shows a seam. */
   inset: -40px;
+  /* Give the backdrop its own GPU layer: the glow gradients and any wallpaper
+     blur are drawn once, instead of again whenever something above repaints
+     (hovers, typing, new messages). */
+  will-change: transform;
 }
 
 /* Full-screen layers (Settings) carry their own copy of the backdrop, so the
